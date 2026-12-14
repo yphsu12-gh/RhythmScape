@@ -1,0 +1,95 @@
+import { LandscapeArt } from '../components/Art';
+import { Button, Card, Screen, Tag } from '../components/ui';
+import type { Prefs } from '../lib/storage';
+
+export function Home({
+  prefs,
+  onPrefs,
+  onIndoor,
+  onOutdoor,
+  onRecords,
+  onAbout,
+}: {
+  prefs: Prefs;
+  onPrefs: (p: Partial<Prefs>) => void;
+  onIndoor: () => void;
+  onOutdoor: () => void;
+  onRecords: () => void;
+  onAbout: () => void;
+}) {
+  return (
+    <Screen>
+      <div className="flex items-center justify-between pt-3">
+        <Tag kind="demo">研究原型 Prototype 0.1</Tag>
+        <div className="flex items-center gap-1 rounded-full bg-cream p-1 text-sm ring-1 ring-line">
+          <span className="rounded-full bg-sage-deep px-3 py-1 font-bold text-white">中文</span>
+          <span className="px-3 py-1 text-ink-soft" title="Future Feature">EN（規劃中）</span>
+        </div>
+      </div>
+
+      <header className="mb-6 mt-6">
+        <p className="text-sm font-semibold tracking-widest text-sage-deep">RHYTHMSCAPE LUZHOU</p>
+        <h1 className="mt-1 font-serif text-5xl font-bold text-ink">聲動蘆洲</h1>
+        <p className="mt-2 text-base text-ink-soft">讓城市的聲音，成為身體的節奏。</p>
+        <p className="mt-5 rounded-2xl bg-clay-soft px-4 py-3 font-serif text-xl font-bold text-clay-deep">
+          今天，跟著蘆洲的節奏動一動。
+        </p>
+      </header>
+
+      <div className="space-y-4">
+        <Card className="overflow-hidden p-0">
+          <LandscapeArt id="street" className="h-32 w-full" />
+          <div className="p-5">
+            <div>
+              <h2 className="font-serif text-2xl font-bold text-ink">戶外地景散步</h2>
+              <p className="text-sm text-ink-soft">Outdoor Rhythm Walk</p>
+            </div>
+            <p className="mt-2 text-base leading-relaxed text-ink-soft">走進蘆洲街道，跟著地景聲音與節奏散步。</p>
+            <Button big className="mt-4 w-full" onClick={onOutdoor}>
+              開始戶外探索
+            </Button>
+          </div>
+        </Card>
+
+        <Card className="overflow-hidden p-0">
+          <LandscapeArt id="home" className="h-32 w-full" />
+          <div className="p-5">
+            <div>
+              <h2 className="font-serif text-2xl font-bold text-ink">室內聲音運動</h2>
+              <p className="text-sm text-ink-soft">Indoor Audio Journey</p>
+            </div>
+            <p className="mt-2 text-base leading-relaxed text-ink-soft">即使不出門，也能一邊聽故事，一邊跟著蘆洲的節奏活動。</p>
+            <Button big variant="clay" className="mt-4 w-full" onClick={onIndoor}>
+              開始室內旅程
+            </Button>
+          </div>
+        </Card>
+      </div>
+
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <Button variant="secondary" big onClick={onRecords}>
+          📒 活動紀錄
+        </Button>
+        <Button variant="secondary" big onClick={onAbout}>
+          ℹ️ 說明與設定
+        </Button>
+      </div>
+
+      <label className="mt-4 flex min-h-12 items-center justify-between rounded-2xl bg-cream px-4 ring-1 ring-line">
+        <span className="font-semibold text-ink">大字模式</span>
+        <input
+          type="checkbox"
+          className="h-6 w-6 accent-sage-deep"
+          checked={prefs.largeText}
+          onChange={(e) => onPrefs({ largeText: e.target.checked })}
+        />
+      </label>
+
+      <p className="mt-6 text-center text-xs leading-relaxed text-ink-soft">
+        博士班研究與設計工作坊之初步實驗原型。
+        <br />
+        目前聲音皆為原創合成示意，非蘆洲實地錄音。
+      </p>
+    </Screen>
+  );
+}

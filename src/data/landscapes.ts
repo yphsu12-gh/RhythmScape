@@ -1,0 +1,120 @@
+import type { Landscape, LandscapeId } from './types';
+
+/**
+ * Landscape Data（地景資料）
+ * ------------------------------------------------------------
+ * - 文化介紹皆為研究初步描述，標記為 'to-verify'（待田野核實）。
+ * - ambienceStatus = 'placeholder'：目前播放的是原創合成聲景，不是蘆洲實地錄音。
+ * - 取得田野錄音後，於 ambienceAudioUrl 填入音檔路徑即會取代合成聲景。
+ * - segment（路段屬性）為示意，未經核實，不代表實際路線、距離或座標。
+ */
+export const LANDSCAPES: Landscape[] = [
+  {
+    id: 'shenjiang',
+    name: '蘆洲神將文化',
+    nameEn: 'Shenjiang (Deity General) Culture',
+    intro: '神將製作與出巡是蘆洲重要的地方文化記憶，鼓聲與步伐構成獨特的儀式節奏。',
+    introStatus: 'to-verify',
+    rhythmFeature: '鼓點密集、強弱拍分明',
+    soundStyle: '鼓點、強弱拍',
+    activityMode: '穩定節奏',
+    suggestedCadenceFactor: 1.0,
+    ambience: 'drumCulture',
+    ambienceStatus: 'placeholder',
+    defaultTimbre: 'drum',
+    defaultAccent: '2',
+    segment: { surface: '巷弄／廟埕（示意）', note: '路段待田野確認', status: 'placeholder' },
+    outdoor: true,
+  },
+  {
+    id: 'yonglian',
+    name: '湧蓮寺',
+    nameEn: 'Yonglian Temple',
+    intro: '蘆洲的信仰與生活中心之一，廟埕聚集了參拜、聊天與節慶活動。',
+    introStatus: 'to-verify',
+    rhythmFeature: '溫和敲擊、帶有停頓的節奏',
+    soundStyle: '溫和敲擊、節奏停頓',
+    activityMode: '文化感知',
+    suggestedCadenceFactor: 0.9,
+    ambience: 'temple',
+    ambienceStatus: 'placeholder',
+    defaultTimbre: 'muyu',
+    defaultAccent: '4',
+    segment: { surface: '廟埕廣場（示意）', note: '路段待田野確認', status: 'placeholder' },
+    outdoor: true,
+  },
+  {
+    id: 'market',
+    name: '傳統市場',
+    nameEn: 'Traditional Market',
+    intro: '叫賣、交談與買菜的聲音交織，是日常生活最鮮活的節奏。',
+    introStatus: 'general',
+    rhythmFeature: '不規則、充滿人聲',
+    soundStyle: '環境聲、不規則聲音',
+    activityMode: '自由探索',
+    suggestedCadenceFactor: 0.9,
+    ambience: 'market',
+    ambienceStatus: 'placeholder',
+    defaultTimbre: 'wood',
+    defaultAccent: 'none',
+    segment: { surface: '市場走道（示意）', note: '人潮多時請放慢、注意行人', status: 'placeholder' },
+    outdoor: true,
+  },
+  {
+    id: 'street',
+    name: '商業街道',
+    nameEn: 'Commercial Street',
+    intro: '店面連續、人車往來，適合維持連續而規律的步行。',
+    introStatus: 'general',
+    rhythmFeature: '連續、規律',
+    soundStyle: '規律敲擊',
+    activityMode: '穩定健走',
+    suggestedCadenceFactor: 1.05,
+    ambience: 'street',
+    ambienceStatus: 'placeholder',
+    defaultTimbre: 'wood',
+    defaultAccent: '4',
+    segment: { surface: '騎樓／人行道（示意）', note: '注意車輛與騎樓高低差', status: 'placeholder' },
+    outdoor: true,
+  },
+  {
+    id: 'park',
+    name: '空大周邊／公園',
+    nameEn: 'Open University Area / Park',
+    intro: '開放的綠地與樹蔭，讓腳步與呼吸都慢下來。',
+    introStatus: 'to-verify',
+    rhythmFeature: '柔和、舒緩',
+    soundStyle: '柔和自然聲與輕節拍',
+    activityMode: '緩和步行',
+    suggestedCadenceFactor: 0.85,
+    ambience: 'park',
+    ambienceStatus: 'placeholder',
+    defaultTimbre: 'soft',
+    defaultAccent: 'none',
+    segment: { surface: '公園步道（示意）', note: '路段待田野確認', status: 'placeholder' },
+    outdoor: true,
+  },
+  {
+    id: 'home',
+    name: '回到家中',
+    nameEn: 'Back Home',
+    intro: '室內故事的收尾場景。',
+    introStatus: 'fiction',
+    rhythmFeature: '緩和、休息',
+    soundStyle: '安靜室內聲',
+    activityMode: '緩和與休息',
+    suggestedCadenceFactor: 0.8,
+    ambience: 'home',
+    ambienceStatus: 'placeholder',
+    defaultTimbre: 'soft',
+    defaultAccent: 'none',
+    segment: { surface: '室內', note: '', status: 'placeholder' },
+    outdoor: false,
+  },
+];
+
+export const LANDSCAPE_MAP: Record<LandscapeId, Landscape> = Object.fromEntries(
+  LANDSCAPES.map((l) => [l.id, l]),
+) as Record<LandscapeId, Landscape>;
+
+export const OUTDOOR_LANDSCAPES = LANDSCAPES.filter((l) => l.outdoor);
