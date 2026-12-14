@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { LandscapeArt } from '../components/Art';
 import { Button, Card, Screen, Tag } from '../components/ui';
-import type { Prefs } from '../lib/storage';
+import { normalizeParticipantId, type Prefs } from '../lib/storage';
 
 export function Home({
   prefs,
@@ -20,7 +21,7 @@ export function Home({
   return (
     <Screen>
       <div className="flex items-center justify-between pt-3">
-        <Tag kind="demo">研究原型 Prototype 0.1</Tag>
+        <Tag kind="demo">研究原型 Prototype 0.2</Tag>
         <div className="flex items-center gap-1 rounded-full bg-cream p-1 text-sm ring-1 ring-line">
           <span className="rounded-full bg-sage-deep px-3 py-1 font-bold text-white">中文</span>
           <span className="px-3 py-1 text-ink-soft" title="Future Feature">EN（規劃中）</span>
@@ -35,6 +36,14 @@ export function Home({
           今天，跟著蘆洲的節奏動一動。
         </p>
       </header>
+
+      <div className="mb-4 rounded-2xl border-l-8 border-clay bg-cream p-4 text-base leading-relaxed text-ink shadow-sm ring-1 ring-line" role="note">
+        <p className="font-bold text-clay-deep">研究原型・僅供受邀測試者使用</p>
+        <p className="mt-1">本 APP 為博士班研究測試版本，不是正式產品，也不提供醫療或運動處方。</p>
+        <p className="mt-1">節拍快慢請依自己的身體狀況調整；如感到胸悶、頭暈或任何不適，請立即停止並休息。</p>
+      </div>
+
+      <ParticipantCard value={prefs.participantId} onSave={(v) => onPrefs({ participantId: v })} />
 
       <div className="space-y-4">
         <Card className="overflow-hidden p-0">
@@ -91,5 +100,58 @@ export function Home({
         目前聲音皆為原創合成示意，非蘆洲實地錄音。
       </p>
     </Screen>
+  );
+}
+
+/** 受測者代號：測試開始前由研究人員協助輸入，之後每筆紀錄都會帶上代號 */
+function ParticipantCard({ value, onSave }: { value: string; onSave: (v: string) => void }) {
+  const [draft, setDraft] = useState(value);
+  const [editing, setEditing] = useState(!value);
+  if (!editing && value) {
+    return (
+      <div className="mb-4 flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-2">
+        <span className="text-base text-sage-darker">
+          受測者代號：<b className="text-lg">{value}</b>
+        </span>
+        <Button variant="secondary" onClick={() => setEditing(true)}>
+          修改
+        </Button>
+      </div>
+    );
+  }
+  const clean = normalizeParticipantId(draft);
+  return (
+    <div className="mb-4 rounded-2xl bg-mist p-4">
+      <label htmlFor="pid" className="block text-base font-bold text-sage-darker">
+        受測者代號
+      </label>
+      <p className="mt-1 text-sm text-sage-darker">請輸入研究人員提供的代號（例如 P01），不要填真實姓名。</p>
+      <div className="mt-2 flex gap-2">
+        <input
+          id="pid"
+          value={draft}
+          onChange={(e) => setDraft(normalizeParticipantId(e.target.value))}
+          placeholder="P01"
+          autoCapitalize="characters"
+          autoComplete="off"
+          inputMode="text"
+          className="min-h-12 w-full min-w-0 flex-1 rounded-2xl bg-white px-4 text-lg font-bold tracking-wider text-ink ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-sage-deep"
+        />
+        <Button
+          disabled={!clean}
+          onClick={() => {
+            onSave(clean);
+            setEditing(false);
+          }}
+        >
+          儲存
+        </Button>
+      </div>
+      {value && (
+        <button className="mt-2 text-sm font-semibold text-sage-darker underline" onClick={() => { setDraft(value); setEditing(false); }}>
+          取消
+        </button>
+      )}
+    </div>
   );
 }

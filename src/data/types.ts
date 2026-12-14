@@ -132,6 +132,8 @@ export interface Feedback {
 
 export interface ActivityRecord {
   id: string;
+  /** 受測者代號；未填為空字串 */
+  participantId?: string;
   mode: 'indoor' | 'outdoor';
   startedAt: string;
   durationSec: number;

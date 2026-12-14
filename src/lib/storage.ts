@@ -1,7 +1,7 @@
 // 本機儲存：所有紀錄只存在使用者自己的瀏覽器（localStorage），不上傳任何伺服器。
 import type { ActivityRecord } from '../data/types';
 
-export const APP_VERSION = 'prototype-0.1';
+export const APP_VERSION = 'prototype-0.2';
 const KEY = 'rhythmscape.records.v1';
 const PREF = 'rhythmscape.prefs.v1';
 
@@ -53,8 +53,13 @@ export interface Prefs {
   largeText: boolean;
   safetyAck: boolean;
   ttsRate: number;
+  /** 受測者代號（例如 P01），只存在本機 */
+  participantId: string;
 }
-const defaultPrefs: Prefs = { largeText: false, safetyAck: false, ttsRate: 1 };
+const defaultPrefs: Prefs = { largeText: false, safetyAck: false, ttsRate: 1, participantId: '' };
+
+/** 受測者代號只允許英數字與 - _，最多 12 字，統一大寫 */
+export const normalizeParticipantId = (v: string) => v.toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 12);
 
 export function loadPrefs(): Prefs {
   const raw = safeGet(PREF);

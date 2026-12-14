@@ -48,6 +48,7 @@ export function Records({ onBack }: { onBack: () => void }) {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="font-bold text-ink">
+                  {r.participantId ? `${r.participantId}・` : ''}
                   {r.mode === 'indoor' ? '室內' : '戶外'}・
                   {r.mode === 'indoor' && r.activityId ? ACTIVITY_MAP[r.activityId].name : '地景散步'}
                 </div>

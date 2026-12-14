@@ -1,6 +1,6 @@
 // 離線快取：安裝後即使沒有網路也能開啟（字型等外部資源除外）。
 // 更新 APP 內容時，請把 CACHE 的版本號加一，使用者下次開啟就會取得新版。
-const CACHE = 'rhythmscape-v1';
+const CACHE = 'rhythmscape-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

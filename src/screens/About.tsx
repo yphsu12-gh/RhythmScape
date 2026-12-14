@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { onVoicesReady, pickChineseVoice, ttsSupported } from '../audio/narrator';
 import { Card, Chip, Screen, Tag, TopBar } from '../components/ui';
-import type { Prefs } from '../lib/storage';
+import { APP_VERSION, type Prefs } from '../lib/storage';
 
 const DONE = [
   '首頁、戶外與室內兩種模式',
@@ -88,6 +88,17 @@ export function About({ onBack, prefs, onPrefs }: { onBack: () => void; prefs: P
             ))}
           </div>
         </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="font-semibold text-ink">受測者代號</span>
+          <span className="flex items-center gap-2">
+            <b className="text-ink">{prefs.participantId || '未填'}</b>
+            {prefs.participantId && (
+              <button className="text-sage-deep underline" onClick={() => onPrefs({ participantId: '' })}>
+                清除
+              </button>
+            )}
+          </span>
+        </div>
         <div className="text-sm text-ink-soft">
           旁白語音：<span className="font-semibold text-ink">{voice}</span>
         </div>
@@ -124,6 +135,8 @@ export function About({ onBack, prefs, onPrefs }: { onBack: () => void; prefs: P
         <h3 className="font-bold text-amber-deep">需要真實田野素材</h3>
         <List items={FIELD} mark="🎙" />
       </Card>
+
+      <p className="mt-6 text-center text-xs text-ink-soft">版本：{APP_VERSION}</p>
 
       <h2 className="mb-2 mt-6 text-lg font-bold text-ink">使用提醒</h2>
       <Card className="space-y-2 text-sm leading-relaxed text-ink">

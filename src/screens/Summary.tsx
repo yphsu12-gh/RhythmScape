@@ -7,7 +7,7 @@ import { STORY_MAP } from '../data/stories';
 import { TIMBRES } from '../data/rhythms';
 import type { ActivityStatus, Feedback } from '../data/types';
 import { fmtMinutes } from '../lib/hooks';
-import { APP_VERSION, saveRecord, storageAvailable, uid } from '../lib/storage';
+import { APP_VERSION, loadPrefs, saveRecord, storageAvailable, uid } from '../lib/storage';
 
 export const STATUS_LABEL: Record<ActivityStatus, string> = {
   completed: '✅ 完成設定時間',
@@ -19,6 +19,7 @@ export function Summary({ result, onHome, onRecords }: { result: SessionResult; 
   const [fb, setFb] = useState<Feedback>({});
   const [saved, setSaved] = useState<'no' | 'yes' | 'memory'>('no');
   const indoor = result.mode === 'indoor';
+  const participantId = loadPrefs().participantId;
 
   const Q = <K extends keyof Feedback>({ k, q, opts }: { k: K; q: string; opts: NonNullable<Feedback[K]>[] }) => (
     <div className="mt-5">
@@ -34,6 +35,7 @@ export function Summary({ result, onHome, onRecords }: { result: SessionResult; 
   );
 
   const rows: [string, string][] = [
+    ['受測者代號', participantId || '未填'],
     ['活動模式', indoor ? '室內聲音運動' : '戶外地景散步'],
     ['本次活動時間', fmtMinutes(result.durationSec) + (result.targetSec ? `（設定 ${result.targetSec / 60} 分鐘）` : '')],
     ['活動方式', indoor && result.activityId ? ACTIVITY_MAP[result.activityId].name : '散步'],
@@ -45,7 +47,7 @@ export function Summary({ result, onHome, onRecords }: { result: SessionResult; 
   ];
 
   const save = () => {
-    const ok = saveRecord({ ...result, id: uid(), feedback: fb, appVersion: APP_VERSION });
+    const ok = saveRecord({ ...result, id: uid(), participantId, feedback: fb, appVersion: APP_VERSION });
     setSaved(ok && storageAvailable() ? 'yes' : 'memory');
   };
 
